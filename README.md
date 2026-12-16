@@ -110,13 +110,13 @@ Request:
 Response:
 ```json
 {
-  "timestamp": "2026-12-16T11:50:00",
-  "status": 400,
-  "error": "Bad Request",
-  "message": "Validation failed",
-  "fieldErrors": {
-    "deptName": "Department name is required"
-  }
+    "timestamp": "2026-12-16T11:48:36.469878",
+    "status": 400,
+    "error": "Bad Request",
+    "message": "Validation failed",
+    "fieldErrors": {
+        "deptName": "Department name is required"
+    }
 }
 ```
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/30abc7fa-ed09-4294-9e4a-098d50c6c7ce" />
@@ -155,10 +155,10 @@ Request: none
 Response:
 ```json
 {
-  "timestamp": "2026-12-16T11:52:00",
-  "status": 404,
-  "error": "Not Found",
-  "message": "Department not found with id: 999"
+    "timestamp": "2026-12-16T12:08:07.9996302",
+    "status": 404,
+    "error": "Not Found",
+    "message": "Department not found with id: 999"
 }
 ```
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/689e5dfc-164a-435c-8a13-6b2bc68821d5" />
@@ -186,10 +186,10 @@ Request:
 Response:
 ```json
 {
-  "timestamp": "2026-12-16T11:55:00",
-  "status": 409,
-  "error": "Conflict",
-  "message": "Department already exists with name: CSE"
+    "timestamp": "2026-12-16T12:11:16.2570984",
+    "status": 409,
+    "error": "Conflict",
+    "message": "Department already exists with name: CSE"
 }
 ```
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/7e103f5f-69a9-401d-97ae-7ffaf7a458c5" />
@@ -228,10 +228,10 @@ Response:
 Response:
 ```json
 {
-  "timestamp": "2026-12-16T12:00:00",
-  "status": 409,
-  "error": "Conflict",
-  "message": "Student with this email already exists"
+    "timestamp": "2026-12-16T12:15:41.8226615",
+    "status": 409,
+    "error": "Conflict",
+    "message": "Student with this email already exists"
 }
 ```
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/287d817d-5f69-4f5a-b4fd-47baa669ecb2" />
