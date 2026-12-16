@@ -176,6 +176,7 @@ Response:
 ```
 
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/69cd3425-2d66-4a53-bab4-3aca7d350a96" />
+
 #### Update to an existing name (409 Conflict)
 `PUT /api/departments/2`
 
