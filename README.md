@@ -381,7 +381,8 @@ Response:
 
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/5ed31f1a-2d96-4f22-a9f2-9969e88109e5" />
 
-insert records using create api to see pagination
+Seed data: create five more students using POST /api/students
+
 ```json
 { "studentName": "Neha Joshi",      "dob": "2002-11-02", "email": "neha@test.com",  "departmentId": 1 }
 { "studentName": "Rahul Deshmukh",  "dob": "2004-01-20", "email": "rahul@test.com", "departmentId": 1 }
@@ -390,47 +391,28 @@ insert records using create api to see pagination
 { "studentName": "Kavya Shinde",    "dob": "2002-03-17", "email": "kavya@test.com", "departmentId": 1 }
 ```
 
-#### Get all students, paged (200 OK)
-`GET /api/students?page=0&size=3`
+#### Get all students, default paging (200 OK)
+`GET /api/students`
 
-Request: none
+Request: none (no parameters, so the defaults apply: `page=0`, `size=10`, `sortBy=studentId`, `direction=asc`)
+
 Response (shortened):
 ```json
 {
     "content": [
-        {
-            "departmentId": 1,
-            "departmentName": "CSE",
-            "dob": "2003-05-14",
-            "email": "test@test.com",
-            "studentId": 1,
-            "studentName": "Test User updated"
-        },
-        {
-            "departmentId": 1,
-            "departmentName": "CSE",
-            "dob": "2002-11-02",
-            "email": "neha@test.com",
-            "studentId": 2,
-            "studentName": "Neha Joshi"
-        },
-        {
-            "departmentId": 1,
-            "departmentName": "CSE",
-            "dob": "2004-01-20",
-            "email": "rahul@test.com",
-            "studentId": 3,
-            "studentName": "Rahul Deshmukh"},
-"size": 10,
-    "sort": {
-        "empty": false,
-        "sorted": true,
-        "unsorted": false
-    },
-    "totalElements": 6,
+        { "studentId": 1, "studentName": "Test User updated", "dob": "2003-05-14", "email": "test@test.com", "departmentId": 1, "departmentName": "CSE" },
+        { "studentId": 2, "studentName": "Neha Joshi", "...": "..." },
+        { "studentId": 3, "studentName": "Rahul Deshmukh", "...": "..." },
+        { "studentId": 4, "studentName": "Priya Kulkarni", "...": "..." },
+        { "studentId": 5, "studentName": "Sagar More", "...": "..." }
+    ],
+    "first": true,
+    "last": true,
+    "number": 0,
+    "size": 10,
+    "totalElements": 5,
     "totalPages": 1
 }
-
 ```
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/689619b1-db70-453a-bd26-a927ba88547b" />
 
@@ -495,7 +477,6 @@ Response:
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/3aae0272-b87b-4ca5-9a15-0219e1bb31d1" />
 
 
-now you can send check other quesries as well 
 #### Sort by date of birth, descending (200 OK)
 `GET /api/students?sortBy=dob&direction=desc`
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/65590c8b-2a4a-4e77-9ebd-fe031a0ea6a8" />
@@ -541,6 +522,11 @@ Response: empty body
 
 
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/dadc0a6d-b17b-4658-8ac4-081f9983dae4" />
+
+## Notes
+- Pagination is 0-based. `size` is capped at 100, and an invalid `sortBy` falls back to `studentId`.
+- The paged response is Spring Data's `Page`. A frontend uses `content` for rows, `totalPages` for page buttons, and `first` / `last` to enable or disable Previous and Next.
+- A department that still has students cannot be deleted (409).
 
 
 
