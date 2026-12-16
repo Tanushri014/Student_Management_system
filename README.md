@@ -381,6 +381,170 @@ Response:
 
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/5ed31f1a-2d96-4f22-a9f2-9969e88109e5" />
 
+insert records using create api to see pagination
+```json
+{ "studentName": "Neha Joshi",      "dob": "2002-11-02", "email": "neha@test.com",  "departmentId": 1 }
+{ "studentName": "Rahul Deshmukh",  "dob": "2004-01-20", "email": "rahul@test.com", "departmentId": 1 }
+{ "studentName": "Priya Kulkarni",  "dob": "2001-08-09", "email": "priya@test.com", "departmentId": 1 }
+{ "studentName": "Sagar More",      "dob": "2003-12-30", "email": "sagar@test.com", "departmentId": 1 }
+{ "studentName": "Kavya Shinde",    "dob": "2002-03-17", "email": "kavya@test.com", "departmentId": 1 }
+```
+
+#### Get all students, paged (200 OK)
+`GET /api/students?page=0&size=3`
+
+Request: none
+Response (shortened):
+```json
+{
+    "content": [
+        {
+            "departmentId": 1,
+            "departmentName": "CSE",
+            "dob": "2003-05-14",
+            "email": "test@test.com",
+            "studentId": 1,
+            "studentName": "Test User updated"
+        },
+        {
+            "departmentId": 1,
+            "departmentName": "CSE",
+            "dob": "2002-11-02",
+            "email": "neha@test.com",
+            "studentId": 2,
+            "studentName": "Neha Joshi"
+        },
+        {
+            "departmentId": 1,
+            "departmentName": "CSE",
+            "dob": "2004-01-20",
+            "email": "rahul@test.com",
+            "studentId": 3,
+            "studentName": "Rahul Deshmukh"},
+"size": 10,
+    "sort": {
+        "empty": false,
+        "sorted": true,
+        "unsorted": false
+    },
+    "totalElements": 6,
+    "totalPages": 1
+}
+
+```
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/689619b1-db70-453a-bd26-a927ba88547b" />
+
+#### Second page (200 OK)
+`GET /api/students?page=1&size=3`
+Response:
+```json
+{
+    "content": [
+        {
+            "departmentId": 1,
+            "departmentName": "CSE",
+            "dob": "2001-08-09",
+            "email": "priya@test.com",
+            "studentId": 4,
+            "studentName": "Priya Kulkarni"
+        },
+        {
+            "departmentId": 1,
+            "departmentName": "CSE",
+            "dob": "2003-12-30",
+            "email": "sagar@test.com",
+            "studentId": 5,
+            "studentName": "Sagar More"
+        },
+        {
+            "departmentId": 1,
+            "departmentName": "CSE",
+            "dob": "2002-03-17",
+            "email": "kavya@test.com",
+            "studentId": 6,
+            "studentName": "Kavya Shinde"
+        }
+    ],
+    "empty": false,
+    "first": false,
+    "last": true,
+    "number": 1,
+    "numberOfElements": 3,
+    "pageable": {
+        "offset": 3,
+        "pageNumber": 1,
+        "pageSize": 3,
+        "paged": true,
+        "sort": {
+            "empty": false,
+            "sorted": true,
+            "unsorted": false
+        },
+        "unpaged": false
+    },
+    "size": 3,
+    "sort": {
+        "empty": false,
+        "sorted": true,
+        "unsorted": false
+    },
+    "totalElements": 6,
+    "totalPages": 2
+}
+```
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/3aae0272-b87b-4ca5-9a15-0219e1bb31d1" />
+
+
+now you can send check other quesries as well 
+#### Sort by date of birth, descending (200 OK)
+`GET /api/students?sortBy=dob&direction=desc`
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/65590c8b-2a4a-4e77-9ebd-fe031a0ea6a8" />
+
+
+#### Sort by name, ascending (200 OK)
+`GET /api/students?sortBy=studentName&direction=asc`
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/1de4f208-2887-4742-ae45-c07c31dbf4bb" />
+
+
+
+### 3. Delete rules
+
+#### Delete department that has students (409 Conflict)
+`DELETE /api/departments/1`
+
+Request: none
+
+Response:
+```json
+{
+    "timestamp": "2026-12-16T14:04:07.7691793",
+    "status": 409,
+    "error": "Conflict",
+    "message": "Cannot delete department: students are assigned to it"
+}
+```
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/27b02f26-f30c-4f98-9182-d143b81c4985" />
+
+
+#### Delete student (204 No Content)
+`DELETE /api/students/6`
+
+Request: none
+
+Response: empty body
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/839a3165-58fb-4e05-9535-64e24f41c47d" />
+
+#### Delete department with no students (204 No Content)
+`DELETE /api/departments/2`
+
+Response: empty body
+
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/dadc0a6d-b17b-4658-8ac4-081f9983dae4" />
+
+
+
+
 
 
 
